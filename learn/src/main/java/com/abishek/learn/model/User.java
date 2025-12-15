@@ -1,6 +1,11 @@
 package com.abishek.learn.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+
+@Entity
 public class User {
+    @Id
     private int id;
     private String name;
     private String email;
@@ -9,7 +14,7 @@ public class User {
 
     public User()
     {
-        
+
     }
     public User(int id, String name, String email, String password, String role) {
         this.id = id;
