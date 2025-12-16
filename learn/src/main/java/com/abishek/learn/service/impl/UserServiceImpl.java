@@ -34,14 +34,20 @@ public class UserServiceImpl implements UserService{
        Optional<User> existingUser = userRepository.findById(id);
        if(existingUser.isPresent())
        {
-        User isUser= existingUser.get();
+        User isUser = existingUser.get();//to convert optional<User> to User
+        isUser.setName(user.getName());
+        isUser.setEmail(user.getEmail());
+        isUser.setPassword(user.getPassword());
+        isUser.setRole(user.getRole());
+
+        return userRepository.save(isUser);
        }
+       return null;
     }
 
     @Override
     public void deleteUserById(int id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deleteUserById'");
+       userRepository.deleteById(id);
     }
       
     
