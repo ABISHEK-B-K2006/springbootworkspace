@@ -32,7 +32,7 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    public User updateUserById(int id, User user) {
+    public User updateUserById(Long id, User user) {
        Optional<User> existingUser = userRepository.findById(id);
        if(existingUser.isPresent())
        {
@@ -48,7 +48,7 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    public void deleteUserById(int id) {
+    public void deleteUserById(Long id) {
        userRepository.deleteById(id);
     }
       

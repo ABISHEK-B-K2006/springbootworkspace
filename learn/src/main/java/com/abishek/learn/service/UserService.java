@@ -9,7 +9,7 @@ public interface UserService {
     //CRUD
     User createUser(User user);
     List<User> getAllUsers();
-    User updateUserById(int id, User user);
-    void  deleteUserById(int id);
+    User updateUserById(Long id, User user);
+    void  deleteUserById(Long id);
     
 }
