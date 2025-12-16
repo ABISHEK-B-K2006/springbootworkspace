@@ -1,11 +1,26 @@
 package com.abishek.learn.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.abishek.learn.model.User;
+import com.abishek.learn.service.UserService;
 
 @RestController
 public class UserController {
     
-    
+    @Autowired
+    private UserService userService;
+
+    @PostMapping("/save")
+    public ResponseEntity<User> saveUser(@RequestBody User user)
+    {
+          User newUser=userService.createUser(user);
+          return ResponseEntity.status(201).body(newUser);
+    }
 
 
 }
